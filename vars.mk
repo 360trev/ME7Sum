@@ -52,8 +52,22 @@ endif
 LIB_OBJ = $(patsubst %.c,$(OBJ_DIR)/pic/%.o,$(SRC) $(PLUGIN_SRC))
 LIB_DEPS = $(patsubst %.c,$(OBJ_DIR)/pic/%.d,$(SRC) $(PLUGIN_SRC))
 
-# Windows/nmake makefile artifacts
-WIN_ARTIFACTS := $(SRC:.c=.obj) me7sum.exe me7sum.dll me7sum.lib me7sum.exp
+# Windows/nmake artifacts. cl writes basenames under build/.
+# Root names are leftovers from older nmake builds.
+WIN_ARTIFACTS := \
+	$(BUILD_DIR)/me7sum.exe \
+	$(BUILD_DIR)/me7sum.dll \
+	$(BUILD_DIR)/me7sum.lib \
+	$(BUILD_DIR)/me7sum.exp \
+	$(BUILD_DIR)/me7sum.pdb \
+	$(BUILD_DIR)/me7sum.exports \
+	$(wildcard $(BUILD_DIR)/*.obj) \
+	$(wildcard $(BUILD_DIR)/*.pdb) \
+	me7sum.exe me7sum.dll me7sum.lib me7sum.exp me7sum.exports \
+	$(wildcard *.obj) $(wildcard *.pdb)
+ifneq (,$(findstring cygwin,$(NATIVE_SYS)))
+WIN_CLEAN := $(WIN_ARTIFACTS)
+endif
 
 # Files to include in the package
 PACKAGE_FILES_Linux := ME7Check_linux

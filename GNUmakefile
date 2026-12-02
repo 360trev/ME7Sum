@@ -7,8 +7,8 @@ LIB := $(BIN_DIR)/$(LIB_BASENAME)
 all: $(EXE) $(LIB)
 
 clean:
-	$(ECHO) Deleting $(OBJ) $(DEPS) $(LIB_OBJ) $(LIB_DEPS) $(EXE) $(LIB) ...
-	$(DEBUG)-$(RM) $(OBJ) $(DEPS) $(LIB_OBJ) $(LIB_DEPS) $(EXE) $(LIB)
+	$(ECHO) Deleting $(OBJ) $(DEPS) $(LIB_OBJ) $(LIB_DEPS) $(EXE) $(LIB) $(WIN_CLEAN) ...
+	$(DEBUG)-$(RM) $(OBJ) $(DEPS) $(LIB_OBJ) $(LIB_DEPS) $(EXE) $(LIB) $(WIN_CLEAN)
 
 distclean: clean
 	$(RM) -r $(BUILD_DIR) $(WIN_ARTIFACTS)
