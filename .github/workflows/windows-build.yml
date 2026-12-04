@@ -1,0 +1,30 @@
+name: Windows Build
+
+on:
+  push:
+    branches: [ '**' ]
+  pull_request:
+    branches: [ '**' ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+    - uses: actions/checkout@v7
+    - name: build
+      shell: cmd
+      run: build.cmd
+    - name: package
+      shell: cmd
+      run: build.cmd package
+    - uses: rlespinasse/github-slug-action@v5
+      id: slug
+      with:
+        short-length: 6
+    - uses: actions/upload-artifact@v7
+      with:
+        name: me7sum-${{ steps.slug.outputs.GITHUB_SHA_SHORT }}-win
+        path: build/me7sum-*
